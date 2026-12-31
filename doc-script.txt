@@ -1,0 +1,41 @@
+/**
+ * Content Score for Google Docs. Paste into Extensions > Apps Script.
+ *
+ * This short script only adds the menu and passes the Doc's text to the sidebar.
+ * The scoring and design load from CODE_URL, so updates there reach this Doc
+ * without changing anything here.
+ *
+ * @OnlyCurrentDoc
+ */
+var CODE_URL = 'https://modsquaredesign.github.io/content-score/content-score.js';
+
+function onOpen() {
+  DocumentApp.getUi().createMenu('Content Score').addItem('Show score', 'showScore').addToUi();
+}
+
+function showScore() {
+  var doc = JSON.stringify(getDoc()).replace(/</g, '\\u003c');
+  var html = '<!DOCTYPE html><html lang="en"><head><base target="_blank"></head>' +
+    '<body style="font:14px Arial,sans-serif">Loading the score...' +
+    '<script>var CONTENT_SCORE_DOC = ' + doc + ';' +
+    'function notLoaded() { document.body.textContent = "The score could not load. Check your connection, then choose Content Score > Show score again."; }</script>' +
+    '<script src="' + CODE_URL + '?t=' + Date.now() + '" onerror="notLoaded()"></script></body></html>';
+  DocumentApp.getUi().showSidebar(HtmlService.createHtmlOutput(html).setTitle('Content Score'));
+}
+
+/** Every tab's title and text. The sidebar also calls this to stay up to date. */
+function getDoc() {
+  var doc = DocumentApp.getActiveDocument();
+  var active = doc.getActiveTab();
+  var activeId = active ? active.getId() : '';
+  var list = function (tabs) {
+    return tabs.reduce(function (out, tab) {
+      return out.concat({
+        title: tab.getTitle(),
+        text: tab.asDocumentTab().getBody().getText(),
+        active: tab.getId() === activeId
+      }, list(tab.getChildTabs()));
+    }, []);
+  };
+  return { tabs: list(doc.getTabs()) };
+}
