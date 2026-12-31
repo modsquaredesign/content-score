@@ -10,7 +10,7 @@
 var CODE_URL = 'https://modsquaredesign.github.io/content-score/content-score.js';
 
 function onOpen() {
-  DocumentApp.getUi().createMenu('Content Score').addItem('Show score', 'showScore').addToUi();
+  DocumentApp.getUi().createMenu('🎯 Content Score').addItem('Show score', 'showScore').addToUi();
 }
 
 function showScore() {
