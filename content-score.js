@@ -180,7 +180,7 @@ var PAGE = `
     <p id="hint"></p>
     <ul id="items"></ul>
   </div>
-  <div class="foot"><img alt="" src="https://images.squarespace-cdn.com/content/v1/646cf4c7040c6b00c5a4b4d9/e77aef33-7de7-4868-a1b3-f65bbee3afef/modsquare-favicon-square-1000x1000.png">ModSquare</div>
+  <div class="foot"><img alt="" src="https://images.squarespace-cdn.com/content/v1/646cf4c7040c6b00c5a4b4d9/e77aef33-7de7-4868-a1b3-f65bbee3afef/modsquare-favicon-square-1000x1000.png">Content Score by ModSquare</div>
 `;
 
 function startSidebar() {
@@ -190,6 +190,7 @@ function startSidebar() {
   var style = document.createElement('style');
   style.textContent = STYLE;
   document.head.append(font, style);
+  document.body.removeAttribute('style'); // the Doc script's loading style
   document.body.innerHTML = PAGE;
 
   // Where each color starts. Change the numbers here to move the bands.
